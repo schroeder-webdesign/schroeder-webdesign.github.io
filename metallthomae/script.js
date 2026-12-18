@@ -14,30 +14,19 @@ document.addEventListener('keydown', e => {
 if (one('.hero')) {
   const header = one('header')
   const stats = one('.stats')
-  const reel = one('.hero-reel')
-  const slides = all('.reel-slide')
+  const video = one('.hero-video')
   const toggle = one('.hero-controls button')
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  let slideIdx = 0
-  let paused = motion.matches
-  let timer = null
 
-  function nextSlide() {
-    slides[slideIdx].classList.remove('active')
-    slideIdx = (slideIdx + 1) % slides.length
-    void slides[slideIdx].offsetWidth
-    slides[slideIdx].classList.add('active')
-  }
   function syncPlayback() {
-    reel.classList.toggle('paused', paused)
-    toggle.textContent = paused ? '▶' : 'Ⅱ'
-    toggle.setAttribute('aria-label', paused ? 'Animation abspielen' : 'Animation pausieren')
-    clearInterval(timer)
-    if (!paused) timer = setInterval(nextSlide, 6500)
+    toggle.textContent = video.paused ? '▶' : 'Ⅱ'
+    toggle.setAttribute('aria-label', video.paused ? 'Video abspielen' : 'Video pausieren')
   }
+  video.onplay = video.onpause = syncPlayback
+  syncPlayback()
   toggle.onclick = () => {
-    paused = !paused
-    syncPlayback()
+    if (video.paused) video.play().catch(syncPlayback)
+    else video.pause()
   }
 
   let pending = false
@@ -45,15 +34,18 @@ if (one('.hero')) {
     pending = false
     const top = stats.getBoundingClientRect().top
     header.classList.toggle('scrolled', top <= header.offsetHeight)
-    if (motion.matches) reel.style.transform = ''
-    else if (top > -64) reel.style.transform = 'translate3d(0,' + Math.max(0, scrollY * .08) + 'px,0)'
+    if (motion.matches) video.style.transform = 'scale(1.03)'
+    else if (top > -64) video.style.transform = 'translate3d(0,' + Math.max(0, scrollY * .08) + 'px,0) scale(1.03)'
   }
   function scheduleUpdate() {
     if (!pending) requestAnimationFrame(updateHero)
     pending = true
   }
   function applyMotionPreference() {
-    paused = motion.matches
+    if (motion.matches) {
+      video.autoplay = false
+      video.pause()
+    }
     syncPlayback()
     updateHero()
   }
