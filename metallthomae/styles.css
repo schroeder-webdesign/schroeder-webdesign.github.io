@@ -109,7 +109,11 @@ footer .row{flex-wrap:wrap;gap:24px}
 .home header:not(.scrolled) nav:not(.open) a:hover{color:white;text-decoration:underline;text-underline-offset:6px}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:min(90vh,860px);padding:132px 0 120px;background:#0c1428 url(assets/laser_cut.webp) center/cover;color:white}
 .hero-video,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero-video{transform:scale(1.04)}
+.hero-video{transform:scale(1.04);pointer-events:none}
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-start-playback-button,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none;opacity:0!important}
 .hero:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(12,20,40,.82) 0%,rgba(12,20,40,.46) 55%,rgba(12,20,40,.24) 100%)}
 .hero h1,.hero .label,.hero .intro p{color:white}
 .hero .label:before{background:currentColor}
