@@ -104,10 +104,10 @@ if (one('.hero')) {
 
   const machines = [
     ['TruLaser 5030 classic','trulaser.webp','TRUMPF TruLaser 5030 classic','Laserleistung|6.000 W','Schneidbereich|3.000 × 1.500 mm','Teilegewicht|bis 630 kg','Oxidfreier Schnitt|Stahl / VA bis 25 mm, Aluminium bis 15 mm'],
-    ['TruBend 5320','trubend.webp','TRUMPF TruBend 5320','Presskraft|320 t (3.200 kN)','Biegelänge|4.420 mm','Einbauhöhe|615 mm'],
+    ['TruBend 5320','trubend.webp','TRUMPF TruBend 5320','Presskraft|320 t (3.200 kN)','Biegelänge|4.420 mm','Ständerdurchgang|3.680 mm','Einbauhöhe / Ausladung|615 mm / 420 mm','Geschwindigkeit|25 mm/s Arbeit · 220 mm/s Eilgang'],
     ['Hydraulikpressen','hydraulik.jpg','Ziehen & Pressen','Presskraft|100–630 t','Tischgröße|bis 2.000 × 1.200 mm'],
     ['Exzenterpressen','exzenter_1.gif','Stanzen vom Band','Presskraft|45–315 t','Tischgröße|bis 4.000 × 650 mm','Bandbreite|bis 500 mm'],
-    ['CNC-Fräsen & Fügen','baugruppen.jpg','Haase CUT 2000L & Fügetechnik','Arbeitsbereich|1.000 × 580 × 110 mm','Genauigkeit|±0,025 mm','Schweißen|Punkt-, Elektro- und Schutzgasschweißen','Nieten|Kalt-, Blind- und Taumelnieten']
+    ['CNC-Fräsen & Fügen','haase_cut.jpg','Haase CUT 2000L & Fügetechnik','Arbeitsbereich|1.000 × 580 × 110 mm','Genauigkeit / Vorschub|±0,025 mm · ca. 2.000 mm/min','Außenmaße|1.460 × 920 × 610 mm','Schweißen|Punkt-, Elektro- und Schutzgasschweißen','Nieten|Kalt-, Blind- und Taumelnieten']
   ]
   const list = one('[role=tablist]')
   const panel = one('#daten')
@@ -120,7 +120,7 @@ if (one('.hero')) {
     })
     const [name,file,title,...rows] = machines[i]
     panel.setAttribute('aria-labelledby','tab'+i)
-    panel.innerHTML = `<div><img src="assets/${file}" alt="${i===4?'Beschläge und Winkel':name}">${i===4?'<small>Werkstückbeispiele aus der Fertigung</small>':''}</div><div><h3>${title}</h3><dl>${rows.map(r=>'<div><dt>'+r.replace('|','</dt><dd>')+'</dd></div>').join('')}</dl></div>`
+    panel.innerHTML = `<div><img src="assets/${file}" alt="${name}"></div><div><h3>${title}</h3><dl>${rows.map(r=>'<div><dt>'+r.replace('|','</dt><dd>')+'</dd></div>').join('')}</dl></div>`
   }
   tabs.forEach((b,i) => {
     b.onclick = () => select(i)
