@@ -1,88 +1,94 @@
-const one = selector => document.querySelector(selector);
-const all = selector => [...document.querySelectorAll(selector)];
-const toggle = one('#toggle');
-function menu(open) {
-  one('#menu').classList.toggle('open', open);
-  toggle.setAttribute('aria-expanded', String(open));
+﻿const one = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const menuButton = one('#mobile')
+function toggleMenu(open) {
+  menuButton.setAttribute('aria-expanded', open)
+  one('nav').classList.toggle('open', open)
 }
-toggle.onclick = () => menu(toggle.getAttribute('aria-expanded') !== 'true');
-one('header').addEventListener('click', event => {
-  if (event.target.closest('a')) menu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && one('#menu').classList.contains('open')) {
-    menu(false);
-    toggle.focus();
-  }
-});
-const links = all('nav a, .sticky a').filter(a => one(a.hash));
-function update() {
-  const range = document.documentElement.scrollHeight - innerHeight;
-  one('#progress').style.transform = 'scaleX(' + (range ? scrollY / range : 0) + ')';
-  for (const a of links) {
-    const rect = one(a.hash).getBoundingClientRect();
-    a.classList.toggle('active', rect.top <= 180 && rect.bottom > 140);
-  }
-}
-window.addEventListener('scroll', update, {passive:true});
-window.addEventListener('resize', () => { menu(false); update(); });
-update();
+menuButton.onclick = () => toggleMenu(menuButton.getAttribute('aria-expanded') !== 'true')
+one('nav').onclick = () => toggleMenu(false)
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') toggleMenu(false)
+})
 
 if (one('.hero')) {
+  const slides = [
+    ['laser_cut','CNC-Laserschneiden'], ['trubend_detail','CNC-Abkanten'], ['halle','Unser Werk in Breidenbach']
+  ]
+  let slide = 0
+  all('figcaption button').forEach((button,i) => button.onclick = () => {
+    slide = (slide + (i ? 1 : -1) + slides.length) % slides.length
+    const [file,title] = slides[slide]
+    one('figure img').src = 'assets/' + file + '.webp'
+    one('figure img').alt = title
+    one('figcaption span').textContent = '0' + (slide+1) + ' / 03　 ' + title
+  })
+
+  const gallery = all('.gallery button')
+  const filters = all('.filters button')
+  filters.forEach((button,i) => button.onclick = () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', b === button))
+    gallery.forEach(b => b.hidden = i !== 0 && Number(b.dataset.group) !== i)
+  })
+  const box = one('dialog')
+  let collection, current
+  function show(step) {
+    current = (current + step + collection.length) % collection.length
+    const item = collection[current]
+    one('dialog img').src = item.querySelector('img').src
+    one('dialog img').alt = one('dialog span').textContent = item.getAttribute('aria-label')
+  }
+  all('.photo').forEach(button => button.onclick = () => {
+    collection = button.closest('article') ? gallery : gallery.filter(b => !b.hidden)
+    current = collection.findIndex(b => b.querySelector('img').src === button.querySelector('img').src)
+    show(0)
+    box.showModal()
+  })
+  box.onclick = e => { if (e.target === box) box.close() }
+  one('dialog button').onclick = () => box.close()
+  all('dialog div button').forEach((b,i) => b.onclick = () => show(i ? 1 : -1))
+  box.onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(-1)
+    if (e.key === 'ArrowRight') show(1)
+  }
+
   const machines = [
-    ['trulaser', 'TRUMPF TruLaser 5030 classic'],
-    ['trubend', 'TRUMPF TruBend 5320'],
-    ['laser_cut', 'CNC-Laserschneiden']
-  ];
-  let slide = 0;
-  all('figcaption button').forEach((button, i) => button.onclick = () => {
-    slide = (slide + (i ? 1 : -1) + machines.length) % machines.length;
-    const [file, title] = machines[slide];
-    one('#machine').src = 'assets/' + file + '.webp';
-    one('#machine').alt = one('figcaption span').textContent = title;
-    one('figcaption b').textContent = '0' + (slide + 1) + ' / 03';
-  });
-
-  const filters = all('.filters button');
-  const photos = all('.grid button');
-  filters.forEach((button, i) => button.onclick = () => {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
-    photos.forEach(item => item.hidden = !!i && Number(item.dataset.group) !== i);
-    update();
-  });
-  const dialog = one('dialog');
-  let current;
-  function show(photo) {
-    current = photo;
-    one('dialog img').src = photo.dataset.file;
-    one('dialog img').alt = one('dialog strong').textContent = photo.querySelector('img').alt;
-    if (!dialog.open) dialog.showModal();
+    ['TruLaser 5030 classic','trulaser.webp','TRUMPF TruLaser 5030 classic','Laserleistung|6.000 W','Schneidbereich|3.000 × 1.500 mm','Teilegewicht|bis 630 kg','Oxidfreier Schnitt|Stahl / VA bis 25 mm, Aluminium bis 15 mm'],
+    ['TruBend 5320','trubend.webp','TRUMPF TruBend 5320','Presskraft|320 t (3.200 kN)','Biegelänge|4.420 mm','Einbauhöhe|615 mm'],
+    ['Hydraulikpressen','hydraulik.jpg','Ziehen & Pressen','Presskraft|100–630 t','Tischgröße|bis 2.000 × 1.200 mm'],
+    ['Exzenterpressen','exzenter_1.gif','Stanzen vom Band','Presskraft|45–315 t','Tischgröße|bis 4.000 × 650 mm','Bandbreite|bis 500 mm'],
+    ['CNC-Fräsen & Fügen','baugruppen.jpg','Haase CUT 2000L & Fügetechnik','Arbeitsbereich|1.000 × 580 × 110 mm','Genauigkeit|±0,025 mm','Schweißen|Punkt-, Elektro- und Schutzgasschweißen','Nieten|Kalt-, Blind- und Taumelnieten']
+  ]
+  const list = one('[role=tablist]')
+  const panel = one('#daten')
+  list.innerHTML = machines.map(([name],i) => `<button role="tab" id="tab${i}" aria-controls="daten">${name}</button>`).join('')
+  const tabs = all('[role=tab]')
+  function select(i) {
+    tabs.forEach((b,j) => {
+      b.setAttribute('aria-selected', i === j)
+      b.tabIndex = i === j ? 0 : -1
+    })
+    const [name,file,title,...rows] = machines[i]
+    panel.setAttribute('aria-labelledby','tab'+i)
+    panel.innerHTML = `<div><img src="assets/${file}" alt="${i===4?'Beschläge und Winkel':name}">${i===4?'<small>Werkstückbeispiele aus der Fertigung</small>':''}</div><div><h3>${title}</h3><dl>${rows.map(r=>'<div><dt>'+r.replace('|','</dt><dd>')+'</dd></div>').join('')}</dl></div>`
   }
-  function step(direction) {
-    const visible = photos.filter(item => !item.hidden);
-    show(visible[(visible.indexOf(current) + direction + visible.length) % visible.length]);
-  }
-  photos.forEach(item => item.onclick = () => show(item));
-  one('dialog > button').onclick = () => dialog.close();
-  all('dialog div button').forEach((button,i) => button.onclick = () => step(i ? 1 : -1));
-  dialog.onkeydown = event => {
-    if (event.key === 'ArrowLeft') step(-1);
-    if (event.key === 'ArrowRight') step(1);
-  };
-
-  one('form').onsubmit = event => {
-    event.preventDefault();
-    const {person,email,topic,message} = event.currentTarget.elements;
-    const to = topic.selectedIndex ? 'metallthomae@aol.com' : 'anfragen.metallthomae@gmail.com';
-    const body = [message.value, '', person.value, email.value].join('\r\n');
-    location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(topic.value) + '&body=' + encodeURIComponent(body);
-  };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('enter');
-      observer.unobserve(entry.target);
-    }));
-    all('article, .pair, .team, .grid').forEach(item => observer.observe(item));
+  tabs.forEach((b,i) => {
+    b.onclick = () => select(i)
+    b.onkeydown = e => {
+      const next = {ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1}[e.key]
+      if (next === undefined) return
+      e.preventDefault()
+      const target = tabs[(next+tabs.length)%tabs.length]
+      target.click()
+      target.focus()
+    }
+  })
+  select(0)
+  one('form').onsubmit = e => {
+    e.preventDefault()
+    const {person,email,topic,message} = e.target.elements
+    const recipient = topic.selectedIndex === 2 ? 'metallthomae@aol.com' : 'anfragen.metallthomae@gmail.com'
+    const body = [message.value,'',person.value,email.value].join('\r\n')
+    location.href = 'mailto:'+recipient+'?subject='+encodeURIComponent(topic.value)+'&body='+encodeURIComponent(body)
   }
 }
