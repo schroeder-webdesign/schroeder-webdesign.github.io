@@ -24,23 +24,21 @@ i{font:22px/1 Arial}
 .outline{border-color:#999da1;color:var(--ink);background:transparent}
 .btn:hover,.filters button:hover{color:white;background:#103580}
 #mobile{display:none}
-.lead{display:grid;grid-template-columns:58% 42%;align-items:end;padding:clamp(56px,5vw,84px) 0 clamp(40px,3.6vw,64px)}
+
 .label{color:var(--red);display:flex;align-items:center;gap:14px;text-transform:uppercase;font-size:13px;letter-spacing:.105em;font-weight:500}
 .label:before{content:"";width:38px;height:2px;background:var(--red)}
 h1,h2,h3{font-weight:500;letter-spacing:-.035em;color:var(--ink);line-height:1.1;margin:0}
 h1{font-size:min(5.85vw,95px);line-height:1.01;letter-spacing:-.048em;margin:22px 0 0}
-h1 span{color:var(--red)}
-.intro{max-width:510px;padding-bottom:4px}
+
 .intro p{font-size:clamp(18px,1.48vw,24px);line-height:1.48;margin:0 0 26px;color:#414952}
 .actions{gap:12px;flex-wrap:wrap}
-figure{margin:0;position:relative;overflow:hidden;background:var(--ink)}
-figure img{aspect-ratio:16/9;object-position:center top}
+
 figcaption{position:absolute;inset:auto 0 0;padding:64px 3% 3%;background:linear-gradient(transparent,#080e18cf);color:white}
-.row span:first-child{margin-right:auto}
-figcaption button,dialog button{font:24px Arial;width:44px;height:44px;border:1px solid #ffffff99;color:white;flex:none}
-figcaption button:hover,dialog button:hover{background:var(--blue)}
+
+dialog button{font:24px Arial;width:44px;height:44px;border:1px solid #ffffff99;color:white;flex:none}
+dialog button:hover{background:var(--blue)}
 .stats,.team,.gallery,.three,.grid,.timeline,#daten{display:grid;gap:24px;grid-template-columns:repeat(4,1fr)}
-.stats{padding:38px 0;border-bottom:1px solid var(--line);font-size:clamp(22px,2.25vw,38px);letter-spacing:-.035em;font-weight:500}
+.stats{position:relative;z-index:2;margin-top:-64px;background:white;box-shadow:0 20px 50px rgba(12,20,40,.12);padding:clamp(22px,3vw,38px) 3vw;font-size:clamp(22px,2.25vw,38px);letter-spacing:-.035em;font-weight:500}
 .stats div+div{padding-left:3vw;border-left:1px solid var(--line)}
 .block{padding-block:clamp(72px,7vw,120px)}
 h2{font-size:clamp(36px,4vw,68px);margin:16px 0 44px}
@@ -102,6 +100,30 @@ footer .row{flex-wrap:wrap;gap:24px}
 .legal h1{font-size:clamp(34px,6vw,70px)}
 .legal h2{font-size:28px;margin:44px 0 18px}
 .legal a,form a{text-decoration:underline}
+
+.home header{position:fixed;inset:0 0 auto;transition:background-color .3s,color .3s,border-color .3s}
+.home header:not(.scrolled){background:transparent;color:white;border-color:transparent}
+.home .brand,.home .brand small{color:inherit}
+.home nav.open{color:var(--ink)}
+.home header:not(.scrolled) nav:not(.open) a:hover{color:white;text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:92vh;padding:126px 0 154px;background:#0c1428 url(assets/laser_cut.jpg) center/cover;color:white}
+.hero-video,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(12,20,40,.82),rgba(12,20,40,.38))}
+.hero h1,.hero .label,.hero .intro p{color:white}
+.hero .label:before{background:currentColor}
+.hero .intro{max-width:620px;margin-top:24px}
+.hero .outline{border-color:white;color:white}
+.hero .outline:hover{background:white;color:var(--ink)}
+.hero-controls{position:absolute;bottom:84px;width:inherit;justify-content:space-between;font-size:14px}
+.hero-controls button{width:44px;height:44px;border:1px solid #fffb;border-radius:50%;background:#0c142855}
+.hero-controls button:hover{background:var(--blue)}
+footer span{max-width:740px}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes settle{from{scale:1.03}to{scale:1}}
+  .revealed{animation:enter .6s ease-out}
+  article.revealed img,#daten.revealed img,.hall.revealed{animation:settle .85s ease-out}
+}
 @media(max-width:1170px){
 .wrap{width:92%}
 .actions .btn{padding:0 14px;gap:10px;font-size:15px}
@@ -112,9 +134,9 @@ nav{gap:16px;font-size:15px}
 header .btn{margin-left:auto}
 nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:24px 4%;box-shadow:0 12px 15px #0001}
 nav.open{display:grid}
-.lead{grid-template-columns:1fr;gap:24px}
+
 h1{font-size:9vw}
-.intro{max-width:620px}
+
 .team,.gallery,.stats{grid-template-columns:repeat(2,1fr)}
 .stats div:nth-child(3){border:0;padding:0}
 .timeline,.three{grid-template-columns:1fr;gap:20px}
@@ -122,22 +144,23 @@ h1{font-size:9vw}
 .timeline{padding-top:20px}
 }
 @media(max-width:720px){
+.hero{padding:100px 0 148px}
 header .row{height:70px;gap:6px}
 header .btn{display:none}
 .brand{font-size:18px;gap:8px}
 .brand small{font-size:11px}
 .wrap{width:90%}
-.lead{padding:42px 0 30px}
+
 .label{font-size:10px;letter-spacing:.065em;gap:8px}
 .label:before{width:22px}
 h1{font-size:10.25vw;margin-top:16px}
 .intro p{font-size:17px;margin-bottom:20px}
 .actions{gap:6px}
 .actions .btn{font-size:14px;padding:0 9px;gap:6px;min-height:45px}
-figure img{aspect-ratio:1.25}
-figcaption,.filters button,[role=tab]{font-size:14px}
-figcaption.row,dialog .row{gap:6px}
-figcaption button{width:36px;height:36px}
+
+.filters button,[role=tab]{font-size:14px}
+dialog .row{gap:6px}
+
 .grid,#daten,.team{grid-template-columns:1fr}
 .gallery{gap:6px}
 .photo:after{display:none}
@@ -147,7 +170,7 @@ figcaption button{width:36px;height:36px}
 .team img{aspect-ratio:auto;max-height:360px}
 footer span{width:100%}
 footer .row{gap:14px}
-.stats{gap:16px}
+.stats{gap:16px;font-size:clamp(17px,5vw,22px)}
 .stats small{font-size:13px}
 h2{margin-bottom:28px}
 }

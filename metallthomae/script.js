@@ -12,17 +12,60 @@ document.addEventListener('keydown', e => {
 })
 
 if (one('.hero')) {
-  const slides = [
-    ['laser_cut','CNC-Laserschneiden'], ['trubend_detail','CNC-Abkanten'], ['halle','Unser Werk in Breidenbach']
-  ]
-  let slide = 0
-  all('figcaption button').forEach((button,i) => button.onclick = () => {
-    slide = (slide + (i ? 1 : -1) + slides.length) % slides.length
-    const [file,title] = slides[slide]
-    one('figure img').src = 'assets/' + file + '.webp'
-    one('figure img').alt = title
-    one('figcaption span').textContent = '0' + (slide+1) + ' / 03　 ' + title
-  })
+  const header = one('header')
+  const stats = one('.stats')
+  const video = one('.hero-video')
+  const toggle = one('.hero-controls button')
+  const motion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  function syncPlayback() {
+    toggle.textContent = video.paused ? '▶' : 'Ⅱ'
+    toggle.setAttribute('aria-label', video.paused ? 'Video abspielen' : 'Video pausieren')
+  }
+  video.onplay = video.onpause = syncPlayback
+  video.onloadedmetadata = () => { toggle.hidden = false }
+  toggle.hidden = video.readyState < 1
+  syncPlayback()
+  toggle.onclick = () => {
+    if (video.paused) video.play().catch(syncPlayback)
+    else video.pause()
+  }
+
+  let pending = false
+  function updateHero() {
+    pending = false
+    const top = stats.getBoundingClientRect().top
+    header.classList.toggle('scrolled', top <= header.offsetHeight)
+    if (motion.matches) video.style.transform = ''
+    else if (top > -64) video.style.transform = 'translate3d(0,' + Math.max(0, scrollY * .08) + 'px,0)'
+  }
+  function scheduleUpdate() {
+    if (!pending) requestAnimationFrame(updateHero)
+    pending = true
+  }
+  function applyMotionPreference() {
+    if (motion.matches) {
+      video.autoplay = false
+      video.pause()
+    }
+    updateHero()
+  }
+  applyMotionPreference()
+  motion.addEventListener('change', applyMotionPreference)
+  window.addEventListener('scroll', scheduleUpdate, {passive:true})
+  window.addEventListener('resize', scheduleUpdate)
+  window.addEventListener('pageshow', scheduleUpdate)
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('revealed')
+        observer.unobserve(entry.target)
+      }
+    })
+    all('#produkte, #produkte article, #maschinenpark .wrap, #daten, #unternehmen .wrap, .hall').forEach(el => observer.observe(el))
+  }
 
   const gallery = all('.gallery button')
   const filters = all('.filters button')
