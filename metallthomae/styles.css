@@ -106,9 +106,14 @@ footer .row{flex-wrap:wrap;gap:24px}
 .home .brand,.home .brand small{color:inherit}
 .home nav.open{color:var(--ink)}
 .home header:not(.scrolled) nav:not(.open) a:hover{color:white;text-decoration:underline;text-underline-offset:6px}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:92vh;padding:126px 0 154px;background:#0c1428 url(assets/laser_cut.jpg) center/cover;color:white}
-.hero-video,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(12,20,40,.82),rgba(12,20,40,.38))}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:92vh;padding:126px 0 154px;background:#0c1428;color:white}
+.hero-reel,.hero:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero-reel{overflow:hidden;will-change:transform}
+.reel-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1.4s ease;will-change:transform,opacity}
+.reel-slide.active{opacity:1;animation:kenburns 12s ease-out forwards}
+.hero-reel.paused .reel-slide.active{animation-play-state:paused}
+@keyframes kenburns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.hero:before{content:"";z-index:-1;background:linear-gradient(90deg,rgba(12,20,40,.84),rgba(12,20,40,.42))}
 .hero h1,.hero .label,.hero .intro p{color:white}
 .hero .label:before{background:currentColor}
 .hero .intro{max-width:620px;margin-top:24px}
