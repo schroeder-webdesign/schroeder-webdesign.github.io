@@ -32,10 +32,7 @@ if (one('.hero')) {
   let pending = false
   function updateHero() {
     pending = false
-    const top = stats.getBoundingClientRect().top
-    header.classList.toggle('scrolled', top <= header.offsetHeight)
-    if (motion.matches) video.style.transform = 'scale(1.03)'
-    else if (top > -64) video.style.transform = 'translate3d(0,' + Math.max(0, scrollY * .08) + 'px,0) scale(1.03)'
+    header.classList.toggle('scrolled', scrollY > 24)
   }
   function scheduleUpdate() {
     if (!pending) requestAnimationFrame(updateHero)
@@ -63,7 +60,7 @@ if (one('.hero')) {
         observer.unobserve(entry.target)
       }
     })
-    all('#produkte, #produkte article, #maschinenpark .wrap, #daten, #unternehmen .wrap, .hall').forEach(el => observer.observe(el))
+    all('#produkte article, #maschinenpark .wrap, #unternehmen .wrap').forEach(el => observer.observe(el))
   }
 
   const gallery = all('.gallery button')
