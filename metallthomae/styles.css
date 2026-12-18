@@ -1,7 +1,7 @@
 ﻿@font-face{font-family:Plex;src:url(assets/ibm-plex-sans-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:Plex;src:url(assets/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(assets/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
-:root{--red:#8c2323;--blue:#1644a8;--ink:#14181f;--line:#e2dfd7;--muted:#535b66;scroll-padding-top:96px}
+:root{--red:#1644a8;--blue:#1644a8;--ink:#14181f;--line:#e2dfd7;--muted:#535b66;scroll-padding-top:96px}
 *{box-sizing:border-box}
 body{margin:0;background:#f7f6f2;color:#181d24;font:400 17px/1.55 Plex,Arial,sans-serif}
 .wrap{width:min(89%,1440px);margin:auto}
@@ -68,7 +68,7 @@ dialog div{margin-top:12px}
 body:has(dialog[open]){overflow:hidden}
 .dark{background:var(--ink);color:white}
 .dark :is(h2,h3,.label,small){color:white}
-.dark .label:before{background:#cf5959}
+.dark .label:before{background:#5a8dff}
 [role=tablist]{gap:0}
 [role=tab]{flex:auto;border-color:#454b53}
 [role=tab]:hover{background:#313843}
