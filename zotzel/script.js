@@ -116,3 +116,32 @@ form.onsubmit = event => {
   $('form small').textContent = 'Bitte senden Sie den Entwurf in Ihrem E-Mail-Programm ab. Falls es sich nicht öffnet, schreiben Sie an ' + bereich.value + '.';
   location.href = 'mailto:' + bereich.value + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 };
+
+// Projektgalerie Filter & Lightbox
+const filterBtns = [...document.querySelectorAll('.filter-btn')];
+const projectCards = [...document.querySelectorAll('.project-card')];
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cat;
+    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    projectCards.forEach(card => {
+      card.classList.toggle('hidden', cat !== 'alle' && card.dataset.cat !== cat);
+    });
+  });
+});
+const lb = $('#lightbox');
+const lbImg = $('#lb-img');
+const lbCap = $('#lb-cap');
+if (lb) {
+  projectCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = card.querySelector('figcaption').textContent;
+      lb.showModal();
+    });
+  });
+  $('#lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+}
