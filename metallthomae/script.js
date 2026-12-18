@@ -15,8 +15,13 @@ if (one('.hero')) {
   const header = one('header')
   const video = one('.hero-video')
   if (video) {
+    video.defaultMuted = true
     video.muted = true
-    video.play().catch(() => {})
+    const startVideo = () => { video.play().catch(() => {}) }
+    startVideo()
+    video.addEventListener('canplay', startVideo, {once:true})
+    window.addEventListener('touchstart', startVideo, {once:true, passive:true})
+    window.addEventListener('scroll', startVideo, {once:true, passive:true})
   }
 
   let pending = false
