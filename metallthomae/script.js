@@ -13,20 +13,10 @@ document.addEventListener('keydown', e => {
 
 if (one('.hero')) {
   const header = one('header')
-  const stats = one('.stats')
   const video = one('.hero-video')
-  const toggle = one('.hero-controls button')
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-
-  function syncPlayback() {
-    toggle.textContent = video.paused ? '▶' : 'Ⅱ'
-    toggle.setAttribute('aria-label', video.paused ? 'Video abspielen' : 'Video pausieren')
-  }
-  video.onplay = video.onpause = syncPlayback
-  syncPlayback()
-  toggle.onclick = () => {
-    if (video.paused) video.play().catch(syncPlayback)
-    else video.pause()
+  if (video) {
+    video.muted = true
+    video.play().catch(() => {})
   }
 
   let pending = false
@@ -38,16 +28,7 @@ if (one('.hero')) {
     if (!pending) requestAnimationFrame(updateHero)
     pending = true
   }
-  function applyMotionPreference() {
-    if (motion.matches) {
-      video.autoplay = false
-      video.pause()
-    }
-    syncPlayback()
-    updateHero()
-  }
-  applyMotionPreference()
-  motion.addEventListener('change', applyMotionPreference)
+  updateHero()
   window.addEventListener('scroll', scheduleUpdate, {passive:true})
   window.addEventListener('resize', scheduleUpdate)
   window.addEventListener('pageshow', scheduleUpdate)
